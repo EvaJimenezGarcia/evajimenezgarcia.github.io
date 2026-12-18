@@ -4,3 +4,6 @@ version-anterior.html
 *.bak.html
 .DS_Store
 Thumbs.db
+
+# Guía interna para agentes: no publicar en GitHub Pages
+AGENTS.md

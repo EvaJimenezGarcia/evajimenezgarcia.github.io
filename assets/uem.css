@@ -7,8 +7,11 @@
        * Antracita: #1E1E1E (Portadas, cierres, marcadores y texto principal)
        * Blanco: #FFFFFF (Fondo de contenido)
        * Azul real: #2D41B4 (Rigor, series comparativas y enlaces)
-       * Gris de tarjetas: #F6F6F6 con bordes #E2E2E2
+       * Gris #F6F6F6 solo para cifras clave y conclusión;
+         gráficos y tablas en blanco con borde #E2E2E2
    - Tipografía: Poppins, Segoe UI, Arial, sans-serif (Cuerpo 16px, mínimo 13px)
+     Escala: 13 · 14 · 16 · 18 · 20 · 22 · 28 · 44 · 52 px. Pesos 400 a 700.
+     Sin etiquetas en mayúsculas espaciadas.
    - Composición: Retícula modular inspirada en el cuadrado del logo
    ========================================================================== */
 
@@ -107,9 +110,7 @@ html, body {
 }
 
 .header-meta {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 14px;
   color: #BDBDBD;
   font-weight: 500;
 }
@@ -137,7 +138,7 @@ html, body {
   line-height: 1.65;
   max-width: 72ch;
   color: #E8E8E8;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .hero-lead b,
@@ -183,7 +184,7 @@ html, body {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 14px;
-  font-size: 14.5px;
+  font-size: 14px;
   color: #D4D4D4;
 }
 
@@ -215,16 +216,11 @@ html, body {
 }
 
 .callout-tag {
-  display: inline-block;
-  background: var(--color-red-accessible);
-  color: var(--color-white);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 3px;
-  margin-bottom: 12px;
+  display: block;
+  color: var(--color-red-accessible);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .callout-box h2 {
@@ -267,7 +263,7 @@ html, body {
   border-bottom: none;
   padding: 12px 26px;
   font-family: var(--font-family);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--color-text-muted);
   border-radius: var(--radius-square) var(--radius-square) 0 0;
@@ -338,7 +334,7 @@ html, body {
 
 .kpi-card .number,
 .tile .n {
-  font-size: 52px;
+  font-size: clamp(36px, 9vw, 52px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -365,7 +361,7 @@ html, body {
 
 .kpi-card .number .unit,
 .tile .u {
-  font-size: 26px;
+  font-size: 0.5em;
   font-weight: 600;
   margin-left: 3px;
   font-family: var(--font-family);
@@ -373,7 +369,7 @@ html, body {
 
 .kpi-card .label,
 .tile p {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--color-anthracite);
   margin-bottom: 4px;
@@ -385,14 +381,14 @@ html, body {
 }
 
 .kpi-card .sub {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--color-text-muted);
 }
 
 /* SECCIONES Y TARJETAS (Jerarquía diferenciada: tarjetas para datos, limpio para texto) */
 .card-section,
 .card {
-  background: var(--color-card-bg);
+  background: var(--color-white);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-card);
   padding: 28px 30px;
@@ -494,7 +490,7 @@ html, body {
 }
 
 .year-label {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-anthracite);
 }
@@ -557,7 +553,7 @@ html, body {
     margin-top: -6px;
   }
   .year-bar-track span {
-    font-size: 12px;
+    font-size: 13px;
     padding: 0 2px;
   }
 }
@@ -599,12 +595,10 @@ html, body {
 }
 
 .comp-group-label {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-anthracite);
   margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .comp-row {
@@ -720,7 +714,7 @@ html, body {
   align-items: center;
   justify-content: center;
   min-width: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--color-white);
   white-space: nowrap;
@@ -774,14 +768,17 @@ html, body {
 }
 
 .idx-b {
-  background: var(--color-white);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-square);
-  padding: 16px 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-card-border);
+}
+
+.idx-b:first-child {
+  padding-top: 0;
+  border-top: none;
 }
 
 .idx-t {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-anthracite);
   margin-bottom: 10px;
@@ -793,7 +790,7 @@ html, body {
   flex-wrap: wrap;
   gap: 10px 20px;
   margin-top: 10px;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .idx-i {
@@ -834,7 +831,7 @@ html, body {
 .uem-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
   text-align: left;
   table-layout: auto;
 }
@@ -938,7 +935,7 @@ html, body {
 
 /* TARJETAS INTERNAS Y BLOQUES DE DETALLE (Filiación) */
 .detail-box {
-  background: var(--color-card-bg);
+  background: var(--color-white);
   padding: 22px 24px;
   border-radius: var(--radius-card);
   border: 1px solid var(--color-card-border);
@@ -946,23 +943,21 @@ html, body {
 }
 
 .detail-box h3 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--color-anthracite);
   margin-bottom: 8px;
 }
 
 .detail-box h4 {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   color: var(--color-anthracite);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 14px;
 }
 
 .detail-box p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--color-text-body);
   margin-bottom: 14px;
@@ -979,7 +974,7 @@ html, body {
 }
 
 .detail-footnote {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--color-text-muted);
   margin-top: 14px;
   line-height: 1.5;
@@ -997,7 +992,7 @@ html, body {
 .points-list li {
   position: relative;
   padding-left: 20px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--color-text-body);
   max-width: 72ch;
@@ -1036,7 +1031,7 @@ html, body {
 }
 
 .def-item {
-  background: var(--color-card-bg);
+  background: var(--color-white);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-square);
   padding: 16px 18px;
@@ -1055,7 +1050,7 @@ html, body {
 }
 
 .def-content h4 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-anthracite);
   margin-bottom: 4px;
@@ -1109,13 +1104,13 @@ html, body {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .tc h3 {
   flex: 1;
   margin: 0;
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
   color: var(--color-anthracite);
@@ -1144,7 +1139,7 @@ html, body {
   margin: 0;
   color: var(--color-text-muted);
   line-height: 1.6;
-  font-size: 14.5px;
+  font-size: 14px;
   max-width: 75ch;
 }
 
@@ -1168,7 +1163,7 @@ html, body {
 }
 
 .subs .sub h4 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-anthracite);
   margin: 0;
@@ -1237,9 +1232,7 @@ details.foot {
 details.foot summary {
   color: var(--color-white);
   font-weight: 700;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 16px;
   user-select: none;
   cursor: pointer;
 }
@@ -1286,24 +1279,18 @@ details.foot strong {
 }
 
 .cards.cards-uniform .tc {
-  min-height: 280px;
   padding: 24px;
   border-top: 3px solid var(--color-anthracite);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .cards.cards-uniform .tc:hover {
   border-top-color: var(--color-red);
-  box-shadow: 0 8px 20px rgba(30, 30, 30, 0.06);
-  transform: translateY(-2px);
 }
 
 @media (max-width: 960px) {
   .cards.cards-uniform {
     grid-template-columns: 1fr;
-  }
-  .cards.cards-uniform .tc {
-    min-height: 0;
   }
 }
 
@@ -1340,8 +1327,68 @@ details.foot strong {
   border-radius: 3px;
 }
 
+/* ==========================================================================
+   AJUSTES DE LECTURA (diciembre 2026)
+   ========================================================================== */
+
+/* Desplazamiento suave a los anclajes, salvo si se prefiere sin movimiento */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[id] { scroll-margin-top: 16px; }
+
+/* Negritas dentro de píldoras sin pasar a peso 900 */
+.pill b { font-weight: 700; }
+
+/* Índice breve del informe («En este informe») */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  font-size: 14px;
+}
+
+.toc-t {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.toc a {
+  color: var(--color-blue);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.toc a:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; border-radius: 2px; }
+
+/* Móvil: cifras clave de dos en dos en lugar de una por fila */
+@media (max-width: 560px) {
+  .kpi-grid,
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .kpi-card,
+  .tile {
+    padding: 16px 14px;
+  }
+  .kpi-card .sub {
+    font-size: 13px;
+  }
+  .kpi-card .label,
+  .tile p {
+    font-size: 14px;
+  }
+  .toc { gap: 6px 16px; }
+}
+
 /* ESTILOS DE IMPRESIÓN / PDF */
 @media print {
+  .toc {
+    display: none !important;
+  }
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
